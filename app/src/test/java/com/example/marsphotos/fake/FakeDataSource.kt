@@ -15,22 +15,47 @@
  */
 package com.example.marsphotos.fake
 
-import com.example.marsphotos.model.MarsPhoto
+import com.example.marsphotos.model.BookItemDto
+import com.example.marsphotos.model.BookListResponse
+import com.example.marsphotos.model.BookUiModel
+import com.example.marsphotos.model.ImageLinksDto
+import com.example.marsphotos.model.VolumeInfoDto
 
 object FakeDataSource {
 
-    private const val idOne = "img1"
-    private const val idTwo = "img2"
-    private const val imgOne = "url.one"
-    private const val imgTwo = "url.two"
-    val photosList = listOf(
-        MarsPhoto(
-            id = idOne,
-            imgSrc = imgOne
+    val bookListResponse = BookListResponse(
+        items = listOf(
+            BookItemDto(
+                id = "book1",
+                volumeInfo = VolumeInfoDto(
+                    title = "The History of Jazz",
+                    authors = listOf("Ted Gioia"),
+                    imageLinks = ImageLinksDto(thumbnail = "http://books.google.com/book1.jpg")
+                )
+            ),
+            BookItemDto(
+                id = "book2",
+                volumeInfo = VolumeInfoDto(
+                    title = "Early Jazz",
+                    authors = listOf("Gunther Schuller"),
+                    imageLinks = ImageLinksDto(thumbnail = "https://books.google.com/book2.jpg")
+                )
+            )
+        )
+    )
+
+    val expectedUiBooks = listOf(
+        BookUiModel(
+            id = "book1",
+            title = "The History of Jazz",
+            imageUrl = "https://books.google.com/book1.jpg",
+            authors = "Ted Gioia"
         ),
-        MarsPhoto(
-            id = idTwo,
-            imgSrc = imgTwo
+        BookUiModel(
+            id = "book2",
+            title = "Early Jazz",
+            imageUrl = "https://books.google.com/book2.jpg",
+            authors = "Gunther Schuller"
         )
     )
 }

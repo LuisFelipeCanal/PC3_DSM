@@ -14,9 +14,10 @@
   ~ limitations under the License.
   -->
 <resources>
-    <string name="app_name">Mars Photos</string>
-    <string name="loading_failed">Failed to load</string>
-    <string name="retry">Retry</string>
-    <string name="loading">Loading</string>
-    <string name="mars_photo">Mars photo</string>
+    <string name="app_name">Bookshelf</string>
+    <string name="loading_failed">No se pudo cargar la lista de libros</string>
+    <string name="error_no_connection">Sin conexion a Internet. Verifica tu red.</string>
+    <string name="error_rate_limited">Google Books limito las solicitudes (429). Espera un minuto y pulsa Reintentar.</string>
+    <string name="retry">Reintentar</string>
+    <string name="loading">Cargando libros...</string>
 </resources>

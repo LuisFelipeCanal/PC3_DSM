@@ -13,21 +13,35 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package com.example.marsphotos.network
 
-import com.example.marsphotos.model.MarsPhoto
+import com.example.marsphotos.BuildConfig
+import com.example.marsphotos.model.BookListResponse
+import retrofit2.Retrofit
 import retrofit2.http.GET
+import retrofit2.http.Query
+import retrofit2.converter.gson.GsonConverterFactory
 
-/**
- * A public interface that exposes the [getPhotos] method
- */
-interface MarsApiService {
-    /**
-     * Returns a [List] of [MarsPhoto] and this method can be called from a Coroutine.
-     * The @GET annotation indicates that the "photos" endpoint will be requested with the GET
-     * HTTP method
-     */
-    @GET("photos")
-    suspend fun getPhotos(): List<MarsPhoto>
+private const val BASE_URL = "https://www.googleapis.com/books/v1/"
+
+interface BooksApiService {
+    @GET("volumes")
+    suspend fun getBooks(
+        @Query("q") query: String,
+        @Query("maxResults") maxResults: Int = 20,
+        @Query("key") apiKey: String = BuildConfig.BOOKS_API_KEY,
+    ): BookListResponse
+}
+
+private val retrofit: Retrofit by lazy {
+    Retrofit.Builder()
+        .baseUrl(BASE_URL)
+        .addConverterFactory(GsonConverterFactory.create())
+        .build()
+}
+
+object BooksApi {
+    val retrofitService: BooksApiService by lazy {
+        retrofit.create(BooksApiService::class.java)
+    }
 }

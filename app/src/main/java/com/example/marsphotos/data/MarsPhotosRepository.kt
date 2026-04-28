@@ -15,23 +15,36 @@
  */
 package com.example.marsphotos.data
 
-import com.example.marsphotos.model.MarsPhoto
-import com.example.marsphotos.network.MarsApiService
+import com.example.marsphotos.model.BookUiModel
+import com.example.marsphotos.network.BooksApiService
 
-/**
- * Repository that fetch mars photos list from marsApi.
- */
-interface MarsPhotosRepository {
-    /** Fetches list of MarsPhoto from marsApi */
-    suspend fun getMarsPhotos(): List<MarsPhoto>
+interface BooksRepository {
+    suspend fun getBooks(query: String = "jazz+history"): List<BookUiModel>
 }
 
-/**
- * Network Implementation of Repository that fetch mars photos list from marsApi.
- */
-class NetworkMarsPhotosRepository(
-    private val marsApiService: MarsApiService
-) : MarsPhotosRepository {
-    /** Fetches list of MarsPhoto from marsApi*/
-    override suspend fun getMarsPhotos(): List<MarsPhoto> = marsApiService.getPhotos()
+class NetworkBooksRepository(
+    private val booksApiService: BooksApiService
+) : BooksRepository {
+
+    override suspend fun getBooks(query: String): List<BookUiModel> {
+        val response = booksApiService.getBooks(query)
+
+        return response.items.mapNotNull { item ->
+            val volumeInfo = item.volumeInfo ?: return@mapNotNull null
+            val title = volumeInfo.title.ifBlank { "Sin titulo" }
+            val imageUrl = volumeInfo.imageLinks?.thumbnail
+                ?: volumeInfo.imageLinks?.smallThumbnail
+                ?: return@mapNotNull null
+
+            BookUiModel(
+                id = item.id.ifBlank { title },
+                title = title,
+                imageUrl = imageUrl.toHttpsUrl(),
+                authors = volumeInfo.authors?.joinToString(", ") ?: "Autor desconocido"
+            )
+        }
+    }
 }
+
+private fun String.toHttpsUrl(): String =
+    if (startsWith("http://")) replace("http://", "https://") else this

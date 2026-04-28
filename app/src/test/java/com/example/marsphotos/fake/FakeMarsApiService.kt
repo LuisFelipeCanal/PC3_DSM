@@ -15,11 +15,11 @@
  */
 package com.example.marsphotos.fake
 
-import com.example.marsphotos.model.MarsPhoto
-import com.example.marsphotos.network.MarsApiService
+import com.example.marsphotos.model.BookListResponse
+import com.example.marsphotos.network.BooksApiService
 
-class FakeMarsApiService : MarsApiService {
-    override suspend fun getPhotos(): List<MarsPhoto> {
-        return FakeDataSource.photosList
+class FakeMarsApiService : BooksApiService {
+    override suspend fun getBooks(query: String, maxResults: Int, apiKey: String): BookListResponse {
+        return FakeDataSource.bookListResponse
     }
 }

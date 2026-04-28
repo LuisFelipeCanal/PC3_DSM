@@ -14,17 +14,10 @@
  * limitations under the License.
  */
 
+// Este archivo contenía modelos de ejemplo (Pokemon) heredados de un proyecto previo.
+// Se deja vacío intencionalmente porque este módulo ya usa modelos de Google Books
+// definidos en `book.kt` y `BookUiModel.kt`.
+
 package com.example.marsphotos.model
 
-import kotlinx.serialization.SerialName
-import kotlinx.serialization.Serializable
-
-/**
- * This data class defines a Mars photo which includes an ID, and the image URL.
- */
-@Serializable
-data class MarsPhoto(
-    val id: String,
-    @SerialName(value = "img_src")
-    val imgSrc: String
-)
+// Archivo intencionalmente vacío para evitar referencias obsoletas.

@@ -1,0 +1,4 @@
+ifu# Copy this file to local.properties (without committing secrets)
+# and replace with your own Google Books API key.
+BOOKS_API_KEY=YOUR_GOOGLE_BOOKS_API_KEY
+

@@ -49,8 +49,8 @@ fun MarsPhotosApp() {
             val marsViewModel: MarsViewModel =
                 viewModel(factory = MarsViewModel.Factory)
             HomeScreen(
-                marsUiState = marsViewModel.marsUiState,
-                retryAction = marsViewModel::getMarsPhotos,
+                booksUiState = marsViewModel.booksUiState,
+                retryAction = marsViewModel::getBooks,
                 contentPadding = it
             )
         }
@@ -64,9 +64,13 @@ fun MarsTopAppBar(scrollBehavior: TopAppBarScrollBehavior, modifier: Modifier = 
         title = {
             Text(
                 text = stringResource(R.string.app_name),
-                style = MaterialTheme.typography.headlineSmall,
+                style = MaterialTheme.typography.headlineSmall
             )
         },
-        modifier = modifier
+        modifier = modifier,
+        colors = TopAppBarDefaults.centerAlignedTopAppBarColors(
+            containerColor = androidx.compose.ui.graphics.Color(0xFFE53935),
+            titleContentColor = androidx.compose.ui.graphics.Color.White
+        )
     )
 }

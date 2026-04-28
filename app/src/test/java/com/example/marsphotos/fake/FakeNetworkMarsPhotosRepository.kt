@@ -15,11 +15,11 @@
  */
 package com.example.marsphotos.fake
 
-import com.example.marsphotos.data.MarsPhotosRepository
-import com.example.marsphotos.model.MarsPhoto
+import com.example.marsphotos.data.BooksRepository
+import com.example.marsphotos.model.BookUiModel
 
-class FakeNetworkMarsPhotosRepository : MarsPhotosRepository{
-    override suspend fun getMarsPhotos(): List<MarsPhoto> {
-        return FakeDataSource.photosList
+class FakeNetworkMarsPhotosRepository : BooksRepository {
+    override suspend fun getBooks(query: String): List<BookUiModel> {
+        return FakeDataSource.expectedUiBooks
     }
 }

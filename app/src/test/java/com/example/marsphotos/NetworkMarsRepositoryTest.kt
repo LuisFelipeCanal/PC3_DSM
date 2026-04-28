@@ -15,21 +15,21 @@
  */
 package com.example.marsphotos
 
-import com.example.marsphotos.data.NetworkMarsPhotosRepository
+import com.example.marsphotos.data.NetworkBooksRepository
 import com.example.marsphotos.fake.FakeDataSource
 import com.example.marsphotos.fake.FakeMarsApiService
-import kotlinx.coroutines.test.runTest
+import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
 import org.junit.Test
 
-class NetworkMarsRepositoryTest {
+class NetworkBooksRepositoryTest {
 
     @Test
-    fun networkMarsPhotosRepository_getMarsPhotos_verifyPhotoList() =
-        runTest {
-            val repository = NetworkMarsPhotosRepository(
-                marsApiService = FakeMarsApiService()
-            )
-            assertEquals(FakeDataSource.photosList, repository.getMarsPhotos())
-        }
+    fun networkBooksRepository_getBooks_verifyUiBookList() = runBlocking {
+        val repository = NetworkBooksRepository(
+            booksApiService = FakeMarsApiService()
+        )
+
+        assertEquals(FakeDataSource.expectedUiBooks, repository.getBooks())
+    }
 }
